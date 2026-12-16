@@ -1,0 +1,57 @@
+[project]
+name = "BibleBooksOrders"
+dynamic = ["version"]
+description = "The order that the books appear in various Bible publications"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MPL-2.0"
+authors = [
+    { name = "Robert Hunt", email = "Freely.Given.org+BOS@gmail.com" },
+]
+keywords = ["Bible", "Scripture", "book", "order"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Religion",
+    "Topic :: Religion",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "bos_books_codes_py>=0.6.3",
+]
+
+[project.urls]
+Homepage = "https://Freely-Given.org/Software/BibleOrganisationalSystem/"
+Source = "https://github.com/Freely-Given-org/BibleBooksOrders"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "BibleBooksOrders/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["BibleBooksOrders"]
+
+[tool.uv]
+exclude-newer = "7 days"
+
+# bos_books_codes_py isn't on PyPI, so it's built from a BibleOrgSys clone beside this one.
+#   (This must be the same path that BibleOrgSys itself uses, or else uv reports conflicting URLs.)
+[tool.uv.sources]
+bos_books_codes_py = { path = "../BibleOrgSys/Rust/bos_books_codes_py", editable = true }
+
+[dependency-groups]
+dev = [
+    "lxml>=6.0",
+    "pytest>=9.0",
+    "rnc2rng>=2.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["Tests"]

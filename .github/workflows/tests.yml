@@ -1,0 +1,61 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      # If one version fails, keep the others running to see the full picture
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14", "3.15"]
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+    defaults:
+      run:
+        working-directory: BibleBooksOrders
+
+    steps:
+      - name: Check out BibleBooksOrders
+        uses: actions/checkout@v4
+        with:
+          path: BibleBooksOrders
+
+      # bos_books_codes_py isn't on PyPI, so pyproject.toml builds it from a BibleOrgSys folder beside this one
+      - name: Check out the BibleOrgSys Rust code
+        uses: actions/checkout@v4
+        with:
+          repository: Freely-Given-org/BibleOrgSys
+          path: BibleOrgSys
+          sparse-checkout: Rust
+          persist-credentials: false
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: BibleBooksOrders/uv.lock
+
+      # This includes validating the XML files against the schema,
+      #   and checking that the derived files are up to date with them
+      - name: Run the tests
+        run: uv run pytest -v
+
+      - name: Check that the built package includes its data files
+        run: |
+          uv build --wheel
+          cd "$RUNNER_TEMP"
+          uv run --no-project --with "$GITHUB_WORKSPACE/BibleOrgSys/Rust/bos_books_codes_py" --with "$GITHUB_WORKSPACE"/BibleBooksOrders/dist/*.whl \
+            python -c "from BibleBooksOrders import BibleBookOrderSystem as S; assert S('EuropeanBible').getNextBookCode('MAL') == 'MAT'"

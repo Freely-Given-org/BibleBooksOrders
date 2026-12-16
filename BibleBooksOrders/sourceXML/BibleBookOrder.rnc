@@ -1,0 +1,43 @@
+# BibleBookOrder.rnc           Relax NG Compact Syntax schema file
+#   Version 0.81
+#   Last modified: 2026-12-17 by Claude for RJH (allow up to 200 books, because the ALL system has 190)
+#
+# On Linux, to convert to RNG, use
+#       trang BibleBookOrder.rnc BibleBookOrder.rng
+# On Linux, to validate against the .rng file, use (with the proper suffix instead of XXX)
+#       xmllint --noout --relaxng BibleBookOrder.rng BibleBookOrder_XXX.xml
+# or to validate against both this and the internal DTD, use (with the proper suffix instead of XXX)
+#       xmllint --noout --relaxng BibleBookOrder.rng --valid BibleBookOrder_XXX.xml
+#
+# Tests/test_DataFiles.py does all of this automatically.
+#
+# Note: ? = optional (zero or one), * = zero or more, + = one or more
+#
+
+# The root element
+start = BibleBookOrderSystem
+
+# A single header, then books
+BibleBookOrderSystem = element BibleBookOrderSystem
+{   header,
+    element book { attribute id {xsd:positiveInteger { minInclusive="1" maxInclusive="200" } }, xsd:string { length="3" } }+
+}
+
+header  = element header
+{   revisionDesc*,
+    work
+}
+
+revisionDesc = element revisionDesc
+{   element date { xsd:date },
+    element p { xsd:string }+
+}
+
+work = element work
+{   element version { xsd:decimal { totalDigits="2" } },
+    element date { xsd:date },
+    element title { xsd:string },
+    element contributor { attribute role {"com"|"edt"}, xsd:string }+,
+    element identifier { attribute type {"URL"}, xsd:anyURI }*,
+    element rights { xsd:string }
+}

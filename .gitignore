@@ -127,3 +127,6 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Book orders written by checkBookOrderSystem() with --export
+ScrapedFiles/
