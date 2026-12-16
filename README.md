@@ -1,12 +1,20 @@
 # BibleBooksOrders
 
+> [!IMPORTANT]
+> **This repository is no longer maintained.** The Bible book orders are part of [BibleOrgSys](https://github.com/Freely-Given-org/BibleOrgSys):
+>
+> - the master data files: [BookOrders](https://github.com/Freely-Given-org/BibleOrgSys/tree/main/BibleOrgSys/DataFiles/BookOrders)
+> - the Python module: [BibleBookOrders.py](https://github.com/Freely-Given-org/BibleOrgSys/blob/main/BibleOrgSys/Reference/BibleBookOrders.py)
+>
+> Please make any suggestions or corrections there.
+
 Determining the display order for Bible books
 
-Different Bible publications include different books, and put them in different orders. For example, the Hebrew Bible ends with Chronicles, and Lutheran Bibles put Hebrews and James after 3 John. This repository lists the book order for 17 traditions and publications, using the three-character BibleOrgSys [book codes](https://github.com/Freely-Given-org/BibleBooksCodes) (GEN, EXO, … REV).
+Different Bible publications include different books, and put them in different orders. For example, the Hebrew Bible ends with Chronicles, and Lutheran Bibles put Hebrews and James after 3 John. This repository lists the book order for 17 traditions and publications, using the three-character BibleOrgSys [book codes](https://github.com/Freely-Given-org/BibleOrgSys/tree/main/Rust/bos_books_codes) (GEN, EXO, … REV).
 
 Only the **order** is authoritative. A particular publication doesn't necessarily include every book that's listed.
 
-This code and data was part of [BibleOrgSys](https://github.com/Freely-Given-org/BibleOrgSys) until December 2026. BibleOrgSys now uses this package.
+This code and data was copied here from [BibleOrgSys](https://github.com/Freely-Given-org/BibleOrgSys) in December 2026 to try it as a separate package, but BibleOrgSys kept its own copy (including the improvements made here) and doesn’t use this package.
 
 ## Contents
 
